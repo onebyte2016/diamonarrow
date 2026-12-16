@@ -15,13 +15,17 @@ export function Office({ lang }: { lang: Lang }) {
             <p><a href={site.mapUrl} target="_blank" rel="noopener">{t.directions}</a></p>
           </div>
           <ul className="phones">
+            <li>
+              <span>{t.whatsapp}</span>
+              <bdi dir="ltr" className="number">{site.whatsapp.display}</bdi>
+              <span className="phone-links"><a href={wa()}>{copy[lang].message}</a></span>
+            </li>
             {site.phones.map((p) => (
               <li key={p.digits}>
                 <span>{p.label[lang]}</span>
                 <bdi dir="ltr" className="number">{p.display}</bdi>
                 <span className="phone-links">
                   <a href={`tel:+${p.digits}`} aria-label={`${t.call} ${p.display}`}>{t.call}</a>
-                  <a href={`https://wa.me/${p.digits}`} aria-label={`${t.whatsapp} ${p.display}`}>{t.whatsapp}</a>
                 </span>
               </li>
             ))}

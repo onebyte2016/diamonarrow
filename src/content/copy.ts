@@ -9,7 +9,7 @@ const en = {
   skip: 'Skip to content',
   message: 'Message us on WhatsApp',
   hero: {
-    title: 'Staff, visas and travel across Oman and Nigeria',
+    title: 'Staff, visas and travel across different countries',
     text: 'Diamond Arrow recruits workers, handles visas, clears goods through customs and cleans buildings. Our head office is in Muscat.',
     secondary: 'See all services',
     map: 'Map of Africa and Arabia with an arrow from Nigeria to our head office in Muscat, Oman',
@@ -113,7 +113,7 @@ const ar: Copy = {
   skip: 'انتقل إلى المحتوى',
   message: 'راسلنا عبر واتساب',
   hero: {
-    title: 'عمالة وتأشيرات وسفر بين عُمان ونيجيريا',
+    title: 'عمالة وتأشيرات وسفر بين مختلف الدول',
     text: 'تستقدم شركة السهم الماسي العمالة، وتنجز معاملات التأشيرات والتخليص الجمركي، وتقدم خدمات تنظيف المباني. مكتبنا الرئيسي في مسقط.',
     secondary: 'جميع الخدمات',
     map: 'خريطة لأفريقيا والجزيرة العربية يمتد فيها سهم من نيجيريا إلى مكتبنا الرئيسي في مسقط، عُمان',

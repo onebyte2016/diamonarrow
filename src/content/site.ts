@@ -8,7 +8,10 @@ export const site = {
   },
   crNumber: '1406976',
 
-  // The first number receives the enquiry form and all "Message us" buttons.
+  // Receives the enquiry form and every WhatsApp button.
+  whatsapp: { display: '+968 9606 9582', digits: '96896069582' },
+
+  // For phone calls.
   phones: [
     { label: { en: 'Lovely Best', ar: 'لايفلي بست' }, display: '+968 7851 8984', digits: '96878518984' },
     { label: { en: 'Office', ar: 'المكتب' }, display: '+968 9584 1339', digits: '96895841339' },
@@ -29,6 +32,6 @@ export const site = {
 export type Lang = 'en' | 'ar'
 
 export const wa = (text?: string) =>
-  `https://wa.me/${site.phones[0].digits}${text ? `?text=${encodeURIComponent(text)}` : ''}`
+  `https://wa.me/${site.whatsapp.digits}${text ? `?text=${encodeURIComponent(text)}` : ''}`
 
 export const path = (lang: Lang, page = '') => `${lang === 'ar' ? '/ar' : ''}/${page ? `${page}/` : ''}`
