@@ -1,7 +1,8 @@
 import type { Lang } from './site'
+import type { IconName } from '@/components/icons'
 
 type Service = { id: string; name: string; text: string; send: string }
-type Group = { id: string; name: string; intro: string; services: Service[] }
+type Group = { id: string; icon: IconName; name: string; intro: string; services: Service[] }
 
 const en = {
   nav: { home: 'Home', services: 'Services', jobs: 'Job seekers', contact: 'Contact' },
@@ -10,7 +11,7 @@ const en = {
   message: 'Message us on WhatsApp',
   hero: {
     title: 'Staff, visas and travel across different countries',
-    text: 'Diamond Arrow recruits workers, handles visas, clears goods through customs and cleans buildings. Our head office is in Muscat.',
+    text: 'Diamond Arrow recruits workers, handles visas, arranges travel, clears goods through customs and cleans buildings. Our head office is in Muscat.',
     secondary: 'See all services',
     map: 'Map of Africa and Arabia with an arrow from Nigeria to our head office in Muscat, Oman',
     nigeria: 'Nigeria',
@@ -20,37 +21,59 @@ const en = {
   need: { title: 'What do you need?' },
   servicesPage: {
     title: 'Services',
-    text: 'Find what you need, then send us the details listed under it. We can answer faster when we have them.',
+    text: 'Pick a service and message us about it. Under each one you can see which details to send, so we can answer faster.',
     send: 'What to send us',
-    ask: 'Ask about this',
+    ask: 'Ask about this', jump: 'Service groups',
     waText: (s: string) => `Hello Diamond Arrow, I would like to ask about: ${s}.`,
   },
   groups: [
     {
-      id: 'hire', name: 'Hire people', intro: 'For households, contractors and companies.',
+      id: 'household', icon: 'house', name: 'Household staff', intro: 'Recruited for families in Oman, from many nationalities.',
       services: [
-        { id: 'housemaid', name: 'Housemaid recruitment', text: 'We recruit domestic workers for families in Oman.', send: 'Size of the household, the main duties, and when you need someone to start.' },
-        { id: 'labour', name: 'Labour recruitment', text: 'We recruit general and skilled workers for sites, workshops and facilities.', send: 'Trades, number of workers, work location and start date.' },
-        { id: 'direct', name: 'Direct employment', text: 'We find the candidate and you employ them directly, on your own contract.', send: 'Job title, duties, salary range and the experience you expect.' },
+        { id: 'housemaid', name: 'Housemaids and nannies', text: 'We recruit housemaids and nannies to look after your home and children.', send: 'Size of the household, ages of any children, the main duties and when you need someone to start.' },
+        { id: 'cooks-drivers', name: 'Cooks and family drivers', text: 'We recruit home cooks and drivers for families.', send: 'The role, the cooking or driving you need, any licence requirements and the start date.' },
       ],
     },
     {
-      id: 'visas', name: 'Get a visa', intro: 'For people who want to invest in Oman.',
+      id: 'manpower', icon: 'people', name: 'Manpower supply', intro: 'Workers for companies, hotels, restaurants and construction.',
       services: [
+        { id: 'manpower-supply', name: 'Manpower supply', text: 'We provide workers for companies, hotels, restaurants and construction projects.', send: 'Type of work, number of workers, how long you need them and the site location.' },
+        { id: 'labour', name: 'Recruitment from overseas', text: 'We find skilled and unskilled workers abroad and bring them to Oman.', send: 'Trades, number of workers, work location and start date.' },
+        { id: 'direct', name: 'Direct employment', text: 'We find the candidate and you employ them directly, on your own contract.', send: 'Job title, duties, salary range and the experience you expect.' },
+        { id: 'replacement', name: 'Worker replacement', text: 'If a worker leaves or is not suitable, we arrange a replacement under the terms of your contract and the law.', send: 'Your contract details, the worker’s name and what happened.' },
+      ],
+    },
+    {
+      id: 'visas', icon: 'passport', name: 'Visas and paperwork', intro: 'The permits and documents that come with hiring and travel.',
+      services: [
+        { id: 'work-visa', name: 'Work visas and labour clearances', text: 'We prepare and follow up applications for employment visas and work permits.', send: 'Number of workers, their nationalities and professions, and your company details.' },
+        { id: 'contracts', name: 'Employment contracts', text: 'We prepare employment contracts and coordinate them between employer and worker.', send: 'Job title, salary, working hours and contract length.' },
+        { id: 'arrival', name: 'Medical checks, tickets and arrival', text: 'We arrange medical examinations and flight tickets, and meet workers when they arrive.', send: 'Workers’ names, where they are travelling from and the expected arrival date.' },
+        { id: 'visa-applications', name: 'Visa applications', text: 'We help you prepare visa applications for visits, business and other travel.', send: 'Where you are going, your nationality, travel dates and the purpose of the trip.' },
         { id: 'investor', name: 'Investor visa services', text: 'We help investors prepare and submit their visa application.', send: 'Your nationality, the type of business and whether the company is already registered.' },
       ],
     },
     {
-      id: 'travel', name: 'Travel or move goods', intro: 'For passengers, importers and exporters.',
+      id: 'travel', icon: 'plane', name: 'Travel and tourism', intro: 'For individuals, families and groups.',
       services: [
-        { id: 'travel-agency', name: 'Travel agency', text: 'We arrange travel for individuals, families and groups of workers.', send: 'Travel dates, departure and arrival cities, and number of passengers.' },
-        { id: 'customs', name: 'Customs clearance', text: 'We handle the paperwork that gets your shipment through customs.', send: 'What you are shipping, where from, the port or airport, and the invoice and packing list if you have them.' },
+        { id: 'air-tickets', name: 'Air tickets worldwide', text: 'We book flights to destinations around the world.', send: 'Departure and arrival cities, travel dates and number of passengers.' },
+        { id: 'hotels', name: 'Hotel reservations', text: 'We book hotels to suit your budget and plans.', send: 'City, dates, number of guests and your budget.' },
+        { id: 'holidays', name: 'Holiday packages', text: 'Flights, hotel and activities arranged together in one package.', send: 'Where you would like to go, dates, number of travellers and budget.' },
+        { id: 'insurance', name: 'Travel insurance', text: 'We arrange insurance cover for your trip.', send: 'Destination, travel dates and the ages of the travellers.' },
+        { id: 'transfers', name: 'Airport transfers', text: 'We arrange transport between the airport and your hotel, home or workplace.', send: 'Flight number, arrival time, pick-up and drop-off addresses and number of passengers.' },
+        { id: 'tours', name: 'Tours and excursions', text: 'Day trips and sightseeing tours.', send: 'Where you would like to go, the date and the number of people.' },
       ],
     },
     {
-      id: 'cleaning', name: 'Keep a building clean', intro: 'For owners, tenants and property managers.',
+      id: 'customs', icon: 'container', name: 'Customs clearance', intro: 'For importers and exporters.',
       services: [
-        { id: 'building-cleaning', name: 'General building cleaning', text: 'We clean homes, offices and whole buildings.', send: 'Type of building, approximate size, location and how often you need cleaning.' },
+        { id: 'customs-clearance', name: 'Customs clearance', text: 'We handle the paperwork that gets your shipment through customs.', send: 'What you are shipping, where from, the port or airport, and the invoice and packing list if you have them.' },
+      ],
+    },
+    {
+      id: 'cleaning', icon: 'broom', name: 'Cleaning', intro: 'For homes, offices and whole buildings.',
+      services: [
+        { id: 'building-cleaning', name: 'Cleaning services', text: 'We clean homes, offices and whole buildings, once or on a schedule.', send: 'Type of building, approximate size, location and how often you need cleaning.' },
       ],
     },
   ] as Group[],
@@ -98,8 +121,8 @@ const en = {
   licence: { oman: 'Ministry of Labour licence, Oman', nigeria: 'Recruiter’s licence, Nigeria' },
   meta: {
     home: 'Diamond Arrow | Recruitment, visas and travel in Oman and Nigeria',
-    desc: 'Housemaid and labour recruitment, investor visas, travel, customs clearance and building cleaning. Head office in South Mabela, Muscat, Oman.',
-    servicesDesc: 'Recruitment, visa, travel, customs clearance and building cleaning services from Diamond Arrow in Muscat.',
+    desc: 'Housemaid and manpower recruitment, work visas, air tickets, hotels, holiday packages, customs clearance and cleaning. Head office in South Mabela, Muscat, Oman.',
+    servicesDesc: 'Recruitment, manpower supply, visas, travel and tourism, customs clearance and cleaning services from Diamond Arrow in Muscat.',
     jobsDesc: 'What a recruitment office in Oman may and may not ask of you, and how to send your details to Diamond Arrow.',
     contactDesc: 'Phone, WhatsApp and office address for Diamond Arrow in South Mabela, Muscat, Oman.',
   },
@@ -114,7 +137,7 @@ const ar: Copy = {
   message: 'راسلنا عبر واتساب',
   hero: {
     title: 'عمالة وتأشيرات وسفر بين مختلف الدول',
-    text: 'تستقدم شركة السهم الماسي العمالة، وتنجز معاملات التأشيرات والتخليص الجمركي، وتقدم خدمات تنظيف المباني. مكتبنا الرئيسي في مسقط.',
+    text: 'تستقدم شركة السهم الماسي العمالة، وتنجز معاملات التأشيرات، وتنظم السفر، وتقدم خدمات التخليص الجمركي والتنظيف. مكتبنا الرئيسي في مسقط.',
     secondary: 'جميع الخدمات',
     map: 'خريطة لأفريقيا والجزيرة العربية يمتد فيها سهم من نيجيريا إلى مكتبنا الرئيسي في مسقط، عُمان',
     nigeria: 'نيجيريا', muscat: 'مسقط', head: 'المكتب الرئيسي',
@@ -122,37 +145,59 @@ const ar: Copy = {
   need: { title: 'ماذا تحتاج؟' },
   servicesPage: {
     title: 'خدماتنا',
-    text: 'اختر الخدمة التي تحتاجها، ثم أرسل لنا التفاصيل المذكورة تحتها لنتمكن من الرد عليك بشكل أسرع.',
+    text: 'اختر الخدمة وراسلنا بشأنها. ستجد تحت كل خدمة التفاصيل التي ترسلها لنا لنتمكن من الرد بشكل أسرع.',
     send: 'ما الذي ترسله لنا',
-    ask: 'استفسر عن هذه الخدمة',
+    ask: 'استفسر عن هذه الخدمة', jump: 'مجموعات الخدمات',
     waText: (s) => `مرحبًا السهم الماسي، أود الاستفسار عن: ${s}.`,
   },
   groups: [
     {
-      id: 'hire', name: 'توظيف العمالة', intro: 'للأسر والمقاولين والشركات.',
+      id: 'household', icon: 'house', name: 'العمالة المنزلية', intro: 'نستقدمها للأسر في عُمان من مختلف الجنسيات.',
       services: [
-        { id: 'housemaid', name: 'استقدام العمالة المنزلية', text: 'نستقدم عمال المنازل للأسر في عُمان.', send: 'عدد أفراد الأسرة، والمهام الأساسية، وموعد البدء المطلوب.' },
-        { id: 'labour', name: 'استقدام الأيدي العاملة', text: 'نستقدم العمال العاديين والمهرة للمواقع والورش والمنشآت.', send: 'المهن المطلوبة، وعدد العمال، وموقع العمل، وتاريخ البدء.' },
-        { id: 'direct', name: 'التوظيف المباشر', text: 'نجد لك المرشح المناسب، وتوظفه أنت مباشرة بعقدك الخاص.', send: 'المسمى الوظيفي، والمهام، ونطاق الراتب، والخبرة المطلوبة.' },
+        { id: 'housemaid', name: 'العاملات المنزليات والمربيات', text: 'نستقدم العاملات المنزليات والمربيات لرعاية منزلك وأطفالك.', send: 'عدد أفراد الأسرة، وأعمار الأطفال إن وجدوا، والمهام الأساسية، وموعد البدء المطلوب.' },
+        { id: 'cooks-drivers', name: 'الطباخون والسائقون المنزليون', text: 'نستقدم الطباخين والسائقين للأسر.', send: 'الوظيفة المطلوبة، ونوع الطبخ أو القيادة، ومتطلبات رخصة القيادة إن وجدت، وموعد البدء.' },
       ],
     },
     {
-      id: 'visas', name: 'الحصول على تأشيرة', intro: 'لمن يرغب في الاستثمار في عُمان.',
+      id: 'manpower', icon: 'people', name: 'توفير القوى العاملة', intro: 'عمالة للشركات والفنادق والمطاعم ومشاريع البناء.',
       services: [
+        { id: 'manpower-supply', name: 'توفير القوى العاملة', text: 'نوفر العمالة للشركات والفنادق والمطاعم ومشاريع البناء.', send: 'نوع العمل، وعدد العمال، والمدة المطلوبة، وموقع العمل.' },
+        { id: 'labour', name: 'الاستقدام من الخارج', text: 'نوفر العمالة الماهرة وغير الماهرة من خارج السلطنة.', send: 'المهن المطلوبة، وعدد العمال، وموقع العمل، وتاريخ البدء.' },
+        { id: 'direct', name: 'التوظيف المباشر', text: 'نجد لك المرشح المناسب، وتوظفه أنت مباشرة بعقدك الخاص.', send: 'المسمى الوظيفي، والمهام، ونطاق الراتب، والخبرة المطلوبة.' },
+        { id: 'replacement', name: 'استبدال العمالة', text: 'إذا غادر العامل أو لم يكن مناسبًا، نوفر بديلًا وفق شروط عقدك والمتطلبات القانونية.', send: 'تفاصيل العقد، واسم العامل، وما حدث.' },
+      ],
+    },
+    {
+      id: 'visas', icon: 'passport', name: 'التأشيرات والمعاملات', intro: 'التصاريح والمستندات المطلوبة للتوظيف والسفر.',
+      services: [
+        { id: 'work-visa', name: 'تأشيرات العمل وتصاريح العمل', text: 'نقدم طلبات تأشيرات العمل وتصاريح العمل ونتابعها.', send: 'عدد العمال، وجنسياتهم ومهنهم، وبيانات شركتك.' },
+        { id: 'contracts', name: 'عقود العمل', text: 'نعدّ عقود العمل وننسقها بين صاحب العمل والعامل.', send: 'المسمى الوظيفي، والراتب، وساعات العمل، ومدة العقد.' },
+        { id: 'arrival', name: 'الفحص الطبي والتذاكر والاستقبال', text: 'ننسق الفحوصات الطبية ونحجز تذاكر السفر ونستقبل العمال عند وصولهم.', send: 'أسماء العمال، والبلد الذي يسافرون منه، وموعد الوصول المتوقع.' },
+        { id: 'visa-applications', name: 'طلبات التأشيرات', text: 'نساعدك في إعداد طلبات تأشيرات الزيارة والأعمال وغيرها من أنواع السفر.', send: 'وجهة السفر، وجنسيتك، وتواريخ السفر، والغرض من الرحلة.' },
         { id: 'investor', name: 'خدمات تأشيرة المستثمر', text: 'نساعد المستثمرين على إعداد طلب التأشيرة وتقديمه.', send: 'جنسيتك، ونوع النشاط التجاري، وهل الشركة مسجلة بالفعل.' },
       ],
     },
     {
-      id: 'travel', name: 'السفر ونقل البضائع', intro: 'للمسافرين والمستوردين والمصدّرين.',
+      id: 'travel', icon: 'plane', name: 'السفر والسياحة', intro: 'للأفراد والعائلات والمجموعات.',
       services: [
-        { id: 'travel-agency', name: 'وكالة السفر', text: 'ننظم السفر للأفراد والعائلات ومجموعات العمال.', send: 'تواريخ السفر، ومدينتا المغادرة والوصول، وعدد المسافرين.' },
-        { id: 'customs', name: 'التخليص الجمركي', text: 'ننجز المستندات اللازمة لتخليص شحنتك من الجمارك.', send: 'نوع البضاعة، وبلد الشحن، والميناء أو المطار، والفاتورة وقائمة التعبئة إن وجدتا.' },
+        { id: 'air-tickets', name: 'تذاكر الطيران لجميع أنحاء العالم', text: 'نحجز رحلات الطيران إلى وجهات حول العالم.', send: 'مدينتا المغادرة والوصول، وتواريخ السفر، وعدد المسافرين.' },
+        { id: 'hotels', name: 'حجوزات الفنادق', text: 'نحجز الفنادق بما يناسب ميزانيتك وخططك.', send: 'المدينة، والتواريخ، وعدد النزلاء، والميزانية.' },
+        { id: 'holidays', name: 'الباقات السياحية', text: 'الطيران والفندق والأنشطة مرتبة معًا في باقة واحدة.', send: 'الوجهة المفضلة، والتواريخ، وعدد المسافرين، والميزانية.' },
+        { id: 'insurance', name: 'تأمين السفر', text: 'نرتب تغطية تأمينية لرحلتك.', send: 'الوجهة، وتواريخ السفر، وأعمار المسافرين.' },
+        { id: 'transfers', name: 'خدمات النقل من وإلى المطار', text: 'ننظم النقل بين المطار وفندقك أو منزلك أو مكان عملك.', send: 'رقم الرحلة، وموعد الوصول، وعنواني الاستلام والتوصيل، وعدد الركاب.' },
+        { id: 'tours', name: 'الرحلات السياحية والجولات', text: 'رحلات يومية وجولات لمشاهدة المعالم.', send: 'الوجهة المفضلة، والتاريخ، وعدد الأشخاص.' },
       ],
     },
     {
-      id: 'cleaning', name: 'تنظيف المباني', intro: 'للملاك والمستأجرين ومديري العقارات.',
+      id: 'customs', icon: 'container', name: 'التخليص الجمركي', intro: 'للمستوردين والمصدّرين.',
       services: [
-        { id: 'building-cleaning', name: 'التنظيف العام للمباني', text: 'ننظف المنازل والمكاتب والمباني الكاملة.', send: 'نوع المبنى، ومساحته التقريبية، وموقعه، وعدد مرات التنظيف المطلوبة.' },
+        { id: 'customs-clearance', name: 'التخليص الجمركي', text: 'ننجز المستندات اللازمة لتخليص شحنتك من الجمارك.', send: 'نوع البضاعة، وبلد الشحن، والميناء أو المطار، والفاتورة وقائمة التعبئة إن وجدتا.' },
+      ],
+    },
+    {
+      id: 'cleaning', icon: 'broom', name: 'خدمات التنظيف', intro: 'للمنازل والمكاتب والمباني الكاملة.',
+      services: [
+        { id: 'building-cleaning', name: 'خدمات التنظيف', text: 'ننظف المنازل والمكاتب والمباني الكاملة، مرة واحدة أو بشكل دوري.', send: 'نوع المبنى، ومساحته التقريبية، وموقعه، وعدد مرات التنظيف المطلوبة.' },
       ],
     },
   ],
@@ -195,8 +240,8 @@ const ar: Copy = {
   licence: { oman: 'ترخيص وزارة العمل، عُمان', nigeria: 'ترخيص التوظيف، نيجيريا' },
   meta: {
     home: 'السهم الماسي | استقدام وتأشيرات وسفر في عُمان ونيجيريا',
-    desc: 'استقدام العمالة المنزلية والأيدي العاملة، وتأشيرات المستثمرين، والسفر، والتخليص الجمركي، وتنظيف المباني. المكتب الرئيسي في المعبيلة الجنوبية، مسقط.',
-    servicesDesc: 'خدمات الاستقدام والتأشيرات والسفر والتخليص الجمركي وتنظيف المباني من السهم الماسي في مسقط.',
+    desc: 'استقدام العمالة المنزلية وتوفير القوى العاملة، وتأشيرات العمل، وتذاكر الطيران، والفنادق، والباقات السياحية، والتخليص الجمركي، والتنظيف. المكتب الرئيسي في المعبيلة الجنوبية، مسقط.',
+    servicesDesc: 'خدمات الاستقدام وتوفير القوى العاملة والتأشيرات والسفر والسياحة والتخليص الجمركي والتنظيف من السهم الماسي في مسقط.',
     jobsDesc: 'ما يحق لمكتب الاستقدام في عُمان أن يطلبه منك وما لا يحق له، وكيف ترسل بياناتك إلى السهم الماسي.',
     contactDesc: 'الهاتف وواتساب وعنوان مكتب السهم الماسي في المعبيلة الجنوبية، مسقط، عُمان.',
   },

@@ -16,7 +16,7 @@ export function Shell({ lang, children }: { lang: Lang; children: ReactNode }) {
   }
   return (
     <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-      <body>
+      <body suppressHydrationWarning>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(company) }} />
         <a className="skip" href="#main">{t.skip}</a>
         <header className="header wrap">

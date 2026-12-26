@@ -3,6 +3,7 @@ import { copy } from '@/content/copy'
 import { path, wa, type Lang } from '@/content/site'
 import { EnquiryForm } from './enquiry-form'
 import { GemMap } from './gem-map'
+import { Gem } from './icons'
 import { Office } from './office'
 
 type P = { lang: Lang }
@@ -23,16 +24,22 @@ export function HomePage({ lang }: P) {
         <GemMap t={t.hero} />
       </section>
 
-      <section className="need wrap">
-        <h2>{t.need.title}</h2>
-        {t.groups.map((g) => (
-          <div className="need-row" key={g.id}>
-            <h3>{g.name}</h3>
-            <ul>
-              {g.services.map((s) => <li key={s.id}><Link href={`${path(lang, 'services')}#${s.id}`}>{s.name}</Link></li>)}
-            </ul>
+      <section className="need">
+        <div className="wrap">
+          <h2>{t.need.title}</h2>
+          <div className="need-grid">
+            {t.groups.map((g) => (
+              <div className="need-item" key={g.id}>
+                <Gem icon={g.icon} />
+                <h3><Link href={`${path(lang, 'services')}#${g.id}`}>{g.name}</Link></h3>
+                <p>{g.intro}</p>
+                {g.services.length > 1 && (
+                  <ul>{g.services.map((s) => <li key={s.id}><Link href={`${path(lang, 'services')}#${s.id}`}>{s.name}</Link></li>)}</ul>
+                )}
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
       </section>
 
       <section className="jobs-band">
@@ -55,18 +62,31 @@ export function ServicesPage({ lang }: P) {
   return (
     <>
       <div className="page-head wrap"><h1>{s.title}</h1><p className="lead">{s.text}</p></div>
+      <nav className="jump wrap" aria-label={s.jump}>
+        {t.groups.map((g) => (
+          <a key={g.id} href={`${path(lang, 'services')}#${g.id}`}><Gem icon={g.icon} size={40} />{g.name}</a>
+        ))}
+      </nav>
       {t.groups.map((g) => (
-        <section className="group wrap" key={g.id} id={g.id}>
-          <div className="group-head"><h2>{g.name}</h2><p>{g.intro}</p></div>
-          <div>
-            {g.services.map((x) => (
-              <article className="service" id={x.id} key={x.id}>
-                <h3>{x.name}</h3>
-                <p>{x.text}</p>
-                <div className="send"><h4>{s.send}</h4><p>{x.send}</p></div>
-                <a className="ask" href={wa(s.waText(x.name))} aria-label={`${s.ask}: ${x.name}`}>{s.ask}</a>
-              </article>
-            ))}
+        <section className="group" key={g.id} id={g.id}>
+          <div className="wrap">
+            <div className="group-head">
+              <Gem icon={g.icon} size={76} />
+              <div><h2>{g.name}</h2><p>{g.intro}</p></div>
+            </div>
+            <div className="svc-grid">
+              {g.services.map((x) => (
+                <article className="service" id={x.id} key={x.id}>
+                  <h3>{x.name}</h3>
+                  <p>{x.text}</p>
+                  <details>
+                    <summary>{s.send}</summary>
+                    <p>{x.send}</p>
+                  </details>
+                  <a className="btn sm" href={wa(s.waText(x.name))} aria-label={`${s.ask}: ${x.name}`}>{s.ask}</a>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       ))}
