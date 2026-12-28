@@ -1,0 +1,48 @@
+name: Build site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: # adds a "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read
+
+# A newer push cancels the older run on the same branch
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Also type-checks the project. The finished site goes into /out
+      - name: Build the site
+        run: npm run build
+
+      # Download this from the run's page to upload to your hosting
+      - name: Save the built site
+        uses: actions/upload-artifact@v7
+        with:
+          name: website
+          path: out
+          if-no-files-found: error
+          retention-days: 14
