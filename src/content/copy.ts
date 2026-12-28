@@ -37,17 +37,18 @@ const en = {
     {
       id: 'manpower', icon: 'people', name: 'Manpower supply', intro: 'Workers for companies, hotels, restaurants and construction.',
       services: [
-        { id: 'manpower-supply', name: 'Manpower supply', text: 'We provide workers for companies, hotels, restaurants and construction projects.', send: 'Type of work, number of workers, how long you need them and the site location.' },
-        { id: 'labour', name: 'Recruitment from overseas', text: 'We find skilled and unskilled workers abroad and bring them to Oman.', send: 'Trades, number of workers, work location and start date.' },
+        { id: 'manpower-supply', name: 'Manpower supply', text: 'We provide cleaners and other workers for companies, hotels, restaurants and construction projects.', send: 'Type of work, number of workers, how long you need them and the site location.' },
+        { id: 'labour', name: 'Recruitment from overseas', text: 'We work with recruitment agencies abroad to find skilled and unskilled workers and bring them to Oman.', send: 'Trades, number of workers, work location and start date.' },
         { id: 'direct', name: 'Direct employment', text: 'We find the candidate and you employ them directly, on your own contract.', send: 'Job title, duties, salary range and the experience you expect.' },
         { id: 'replacement', name: 'Worker replacement', text: 'If a worker leaves or is not suitable, we arrange a replacement under the terms of your contract and the law.', send: 'Your contract details, the worker’s name and what happened.' },
+        { id: 'follow-up', name: 'Follow-up and complaints', text: 'If a problem comes up after a worker starts, tell us and we follow it up with you and the worker.', send: 'Your name, the worker’s name, the start date and what the problem is.' },
       ],
     },
     {
       id: 'visas', icon: 'passport', name: 'Visas and paperwork', intro: 'The permits and documents that come with hiring and travel.',
       services: [
         { id: 'work-visa', name: 'Work visas and labour clearances', text: 'We prepare and follow up applications for employment visas and work permits.', send: 'Number of workers, their nationalities and professions, and your company details.' },
-        { id: 'contracts', name: 'Employment contracts', text: 'We prepare employment contracts and coordinate them between employer and worker.', send: 'Job title, salary, working hours and contract length.' },
+        { id: 'contracts', name: 'Employment contracts', text: 'We prepare employment contracts, coordinate them between employer and worker, and keep the applicant’s records in order.', send: 'Job title, salary, working hours and contract length.' },
         { id: 'arrival', name: 'Medical checks, tickets and arrival', text: 'We arrange medical examinations and flight tickets, and meet workers when they arrive.', send: 'Workers’ names, where they are travelling from and the expected arrival date.' },
         { id: 'visa-applications', name: 'Visa applications', text: 'We help you prepare visa applications for visits, business and other travel.', send: 'Where you are going, your nationality, travel dates and the purpose of the trip.' },
         { id: 'investor', name: 'Investor visa services', text: 'We help investors prepare and submit their visa application.', send: 'Your nationality, the type of business and whether the company is already registered.' },
@@ -56,7 +57,9 @@ const en = {
     {
       id: 'travel', icon: 'plane', name: 'Travel and tourism', intro: 'For individuals, families and groups.',
       services: [
-        { id: 'air-tickets', name: 'Air tickets worldwide', text: 'We book flights to destinations around the world.', send: 'Departure and arrival cities, travel dates and number of passengers.' },
+        { id: 'air-tickets', name: 'Air tickets worldwide', text: 'We compare fares, reserve your seats and issue your tickets to destinations around the world.', send: 'Departure and arrival cities, travel dates and number of passengers.' },
+        { id: 'ticket-changes', name: 'Ticket changes and refunds', text: 'We help you change your travel dates, cancel a ticket or request a refund, under the airline’s fare rules.', send: 'Booking reference, passenger names, airline and the change you need. For a new date, tell us which dates suit you.' },
+        { id: 'travel-advice', name: 'Baggage and travel requirements', text: 'We explain the airline’s baggage allowance and the documents you need before you fly.', send: 'Airline, route, travel dates, your nationality and any extra or special baggage.' },
         { id: 'hotels', name: 'Hotel reservations', text: 'We book hotels to suit your budget and plans.', send: 'City, dates, number of guests and your budget.' },
         { id: 'holidays', name: 'Holiday packages', text: 'Flights, hotel and activities arranged together in one package.', send: 'Where you would like to go, dates, number of travellers and budget.' },
         { id: 'insurance', name: 'Travel insurance', text: 'We arrange insurance cover for your trip.', send: 'Destination, travel dates and the ages of the travellers.' },
@@ -161,17 +164,18 @@ const ar: Copy = {
     {
       id: 'manpower', icon: 'people', name: 'توفير القوى العاملة', intro: 'عمالة للشركات والفنادق والمطاعم ومشاريع البناء.',
       services: [
-        { id: 'manpower-supply', name: 'توفير القوى العاملة', text: 'نوفر العمالة للشركات والفنادق والمطاعم ومشاريع البناء.', send: 'نوع العمل، وعدد العمال، والمدة المطلوبة، وموقع العمل.' },
-        { id: 'labour', name: 'الاستقدام من الخارج', text: 'نوفر العمالة الماهرة وغير الماهرة من خارج السلطنة.', send: 'المهن المطلوبة، وعدد العمال، وموقع العمل، وتاريخ البدء.' },
+        { id: 'manpower-supply', name: 'توفير القوى العاملة', text: 'نوفر عمال التنظيف وغيرهم من العمالة للشركات والفنادق والمطاعم ومشاريع البناء.', send: 'نوع العمل، وعدد العمال، والمدة المطلوبة، وموقع العمل.' },
+        { id: 'labour', name: 'الاستقدام من الخارج', text: 'نتعاون مع مكاتب التوظيف في الخارج لاستقدام العمالة الماهرة وغير الماهرة إلى عُمان.', send: 'المهن المطلوبة، وعدد العمال، وموقع العمل، وتاريخ البدء.' },
         { id: 'direct', name: 'التوظيف المباشر', text: 'نجد لك المرشح المناسب، وتوظفه أنت مباشرة بعقدك الخاص.', send: 'المسمى الوظيفي، والمهام، ونطاق الراتب، والخبرة المطلوبة.' },
         { id: 'replacement', name: 'استبدال العمالة', text: 'إذا غادر العامل أو لم يكن مناسبًا، نوفر بديلًا وفق شروط عقدك والمتطلبات القانونية.', send: 'تفاصيل العقد، واسم العامل، وما حدث.' },
+        { id: 'follow-up', name: 'المتابعة والشكاوى', text: 'إذا ظهرت مشكلة بعد بدء العامل عمله، فأخبرنا وسنتابعها معك ومع العامل.', send: 'اسمك، واسم العامل، وتاريخ بدء العمل، ووصف المشكلة.' },
       ],
     },
     {
       id: 'visas', icon: 'passport', name: 'التأشيرات والمعاملات', intro: 'التصاريح والمستندات المطلوبة للتوظيف والسفر.',
       services: [
         { id: 'work-visa', name: 'تأشيرات العمل وتصاريح العمل', text: 'نقدم طلبات تأشيرات العمل وتصاريح العمل ونتابعها.', send: 'عدد العمال، وجنسياتهم ومهنهم، وبيانات شركتك.' },
-        { id: 'contracts', name: 'عقود العمل', text: 'نعدّ عقود العمل وننسقها بين صاحب العمل والعامل.', send: 'المسمى الوظيفي، والراتب، وساعات العمل، ومدة العقد.' },
+        { id: 'contracts', name: 'عقود العمل', text: 'نعدّ عقود العمل وننسقها بين صاحب العمل والعامل، ونحفظ سجلات المتقدمين بشكل منظم.', send: 'المسمى الوظيفي، والراتب، وساعات العمل، ومدة العقد.' },
         { id: 'arrival', name: 'الفحص الطبي والتذاكر والاستقبال', text: 'ننسق الفحوصات الطبية ونحجز تذاكر السفر ونستقبل العمال عند وصولهم.', send: 'أسماء العمال، والبلد الذي يسافرون منه، وموعد الوصول المتوقع.' },
         { id: 'visa-applications', name: 'طلبات التأشيرات', text: 'نساعدك في إعداد طلبات تأشيرات الزيارة والأعمال وغيرها من أنواع السفر.', send: 'وجهة السفر، وجنسيتك، وتواريخ السفر، والغرض من الرحلة.' },
         { id: 'investor', name: 'خدمات تأشيرة المستثمر', text: 'نساعد المستثمرين على إعداد طلب التأشيرة وتقديمه.', send: 'جنسيتك، ونوع النشاط التجاري، وهل الشركة مسجلة بالفعل.' },
@@ -180,7 +184,9 @@ const ar: Copy = {
     {
       id: 'travel', icon: 'plane', name: 'السفر والسياحة', intro: 'للأفراد والعائلات والمجموعات.',
       services: [
-        { id: 'air-tickets', name: 'تذاكر الطيران لجميع أنحاء العالم', text: 'نحجز رحلات الطيران إلى وجهات حول العالم.', send: 'مدينتا المغادرة والوصول، وتواريخ السفر، وعدد المسافرين.' },
+        { id: 'air-tickets', name: 'تذاكر الطيران لجميع أنحاء العالم', text: 'نقارن أسعار الرحلات ونحجز مقاعدك ونصدر تذاكرك إلى وجهات حول العالم.', send: 'مدينتا المغادرة والوصول، وتواريخ السفر، وعدد المسافرين.' },
+        { id: 'ticket-changes', name: 'تعديل التذاكر واسترداد قيمتها', text: 'نساعدك في تغيير مواعيد السفر أو إلغاء التذكرة أو طلب استرداد قيمتها، وفق شروط شركة الطيران.', send: 'رقم الحجز، وأسماء المسافرين، وشركة الطيران، والتعديل المطلوب. ولتغيير الموعد، اذكر التواريخ المناسبة لك.' },
+        { id: 'travel-advice', name: 'الأمتعة ومتطلبات السفر', text: 'نوضح لك وزن الأمتعة المسموح به لدى شركة الطيران والمستندات المطلوبة قبل السفر.', send: 'شركة الطيران، ومسار الرحلة، وتواريخ السفر، وجنسيتك، وأي أمتعة إضافية أو خاصة.' },
         { id: 'hotels', name: 'حجوزات الفنادق', text: 'نحجز الفنادق بما يناسب ميزانيتك وخططك.', send: 'المدينة، والتواريخ، وعدد النزلاء، والميزانية.' },
         { id: 'holidays', name: 'الباقات السياحية', text: 'الطيران والفندق والأنشطة مرتبة معًا في باقة واحدة.', send: 'الوجهة المفضلة، والتواريخ، وعدد المسافرين، والميزانية.' },
         { id: 'insurance', name: 'تأمين السفر', text: 'نرتب تغطية تأمينية لرحلتك.', send: 'الوجهة، وتواريخ السفر، وأعمار المسافرين.' },
