@@ -1,4 +1,4 @@
-name: Build site
+name: Build and deploy site
 
 on:
   push:
@@ -6,14 +6,20 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch: # adds a "Run workflow" button in the Actions tab
+    inputs:
+      dry_run:
+        description: Test only (list the changes, upload nothing)
+        type: boolean
+        default: true
 
 permissions:
   contents: read
 
-# A newer push cancels the older run on the same branch
+# A newer push to a pull request cancels its older run.
+# Runs on main are never cancelled, so an upload can't stop halfway.
 concurrency:
   group: build-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -38,7 +44,7 @@ jobs:
       - name: Build the site
         run: npm run build
 
-      # Download this from the run's page to upload to your hosting
+      # The deploy job uploads this. You can also download it from the run's page
       - name: Save the built site
         uses: actions/upload-artifact@v7
         with:
@@ -46,3 +52,47 @@ jobs:
           path: out
           if-no-files-found: error
           retention-days: 14
+
+  # Uploads the built site to Namecheap. Runs only on main, after a successful build
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check the FTP secrets are set
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          missing=0
+          for name in FTP_SERVER FTP_USERNAME FTP_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Add the $name secret under Settings > Secrets and variables > Actions"
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - name: Get the built site
+        uses: actions/download-artifact@v8
+        with:
+          name: website
+          path: out
+
+      # Pinned to an exact commit because this step can see the FTP password
+      - name: Upload to Namecheap over FTPS
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          security: strict
+          local-dir: ./out/
+          # The FTP account must open directly in the diamondarrowglobal.com folder
+          server-dir: ./
+          dry-run: ${{ inputs.dry_run || false }}
+          timeout: 60000
